@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Technocrats — AI ITI ANANTNAG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Simple Top Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Simple AI + ITI SVG Emblem -->
+        <svg viewBox="0 0 40 40" class="w-9 h-9 shrink-0" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="20" y="25" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">AI</text>
+        </svg>
+        <div>
+          <h1 class="font-bold text-lg text-cyan-400 leading-tight">AI Technocrats</h1>
+          <p class="text-[11px] uppercase tracking-wider text-slate-400">Managed By AI ITI ANANTNAG</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-4 text-sm text-slate-300">
+        <a href="#about" class="hover:text-cyan-400">About AI</a>
+        <a href="#members" class="hover:text-cyan-400">Members</a>
+        <a href="#feedback" class="hover:text-cyan-400">Feedback</a>
+        <a href="mailto:ai.techhno@gmail.com?subject=Collaboration%20-%20AI%20Technocrats" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-medium">Collab</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-4 py-12 text-center sm:text-left">
+    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 mb-3">
+      AI • Python • Networking • Web Dev
+    </span>
+    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+      Welcome to <span class="text-cyan-400">AI Technocrats</span>
+    </h2>
+    <p class="text-slate-300 max-w-2xl text-base leading-relaxed mb-6">
+      A simple student & developer directory managed by Admin Hashim under AI ITI ANANTNAG. Connect directly with team members or collaborate on technical projects.
+    </p>
+    <div class="flex flex-wrap justify-center sm:justify-start gap-3">
+      <a href="#members" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-semibold text-sm">View Members</a>
+      <a href="mailto:ai.techhno@gmail.com?subject=Collab%20Request" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm">Collab Email</a>
+    </div>
+  </section>
+
+  <!-- About AI -->
+  <section id="about" class="max-w-5xl mx-auto px-4 py-8">
+    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+      <h3 class="text-xl font-bold text-cyan-300 mb-2">About Artificial Intelligence</h3>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+        Artificial Intelligence helps build smart tools, automate repetitive work, and solve practical problems when combined with strong networking, clean Python code, and modern web skills.
+      </p>
+    </div>
+  </section>
+
+  <!-- Members Directory -->
+  <section id="members" class="max-w-5xl mx-auto px-4 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div>
+        <h3 class="text-2xl font-bold">Team & Members</h3>
+        <p class="text-xs text-slate-400">Total Members: <span id="memberCount" class="text-cyan-400 font-semibold">6</span></p>
+      </div>
+      <div class="flex gap-2">
+        <input id="searchBox" oninput="renderMembers()" type="text" placeholder="Search name or role..." class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm focus:outline-none focus:border-cyan-400" />
+        <select id="skillBox" onchange="renderMembers()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm focus:outline-none focus:border-cyan-400">
+          <option value="ALL">All</option>
+          <option value="AI">AI</option>
+          <option value="Python">Python</option>
+          <option value="Networking">Networking</option>
+          <option value="Web Dev">Web Dev</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="membersGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Simple Inline Admin Panel (Opens when code 6886 is entered) -->
+  <section id="adminPanel" class="hidden max-w-5xl mx-auto w-full px-4 py-6">
+    <div class="p-6 rounded-2xl bg-slate-900 border-2 border-cyan-500/50 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-cyan-300">Admin Panel — Hashim</h3>
+        <button onclick="lockAdmin()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold cursor-pointer">Lock Admin</button>
+      </div>
+
+      <form id="memberForm" onsubmit="saveMember(event)" class="grid sm:grid-cols-2 gap-3">
+        <input type="hidden" id="editId" />
+        <input id="mName" type="text" required placeholder="Name (e.g., Hashim)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+        <input id="mRole" type="text" required placeholder="Role (e.g., Admin & Creator)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+        <select id="mSkill" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+          <option value="AI">AI</option>
+          <option value="Python">Python</option>
+          <option value="Networking">Networking</option>
+          <option value="Web Dev">Web Dev</option>
+        </select>
+        <input id="mPhone" type="text" required placeholder="Phone (e.g., +919876543210)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+        <input id="mEmail" type="email" required placeholder="Email (e.g., user@mail.com)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+        <input id="mWhatsapp" type="text" placeholder="WhatsApp digits only (e.g., 919876543210)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+        <input id="mBio" type="text" required placeholder="Short bio" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+
+        <div class="sm:col-span-2 flex gap-2">
+          <button type="submit" id="saveMemberBtn" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-sm font-semibold cursor-pointer">Add Member</button>
+          <button type="button" onclick="clearForm()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer">Clear</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section id="feedback" class="max-w-5xl mx-auto w-full px-4 py-8">
+    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+      <h3 class="text-xl font-bold mb-1">Feedback & Contact</h3>
+      <p class="text-xs text-slate-400 mb-4">
+        Feedback goes to <span class="text-cyan-300">astrontt8@gmail.com</span> • Collab email: <span class="text-cyan-300">ai.techhno@gmail.com</span>
+      </p>
+      <form onsubmit="sendFeedback(event)" class="space-y-3">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input id="fbName" type="text" required placeholder="Your Name" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+          <input id="fbEmail" type="email" required placeholder="Your Email" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+        </div>
+        <textarea id="fbMsg" rows="3" required placeholder="Write your feedback..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm"></textarea>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-sm font-semibold cursor-pointer">Send Feedback</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer with Admin Button right below Feedback -->
+  <footer class="mt-auto border-t border-slate-800 bg-slate-900 py-6 text-center space-y-3">
+    <p class="text-sm text-slate-400">AI Technocrats • Managed By AI ITI ANANTNAG • Admin: Hashim</p>
+    <div>
+      <button onclick="openAdminPrompt()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold cursor-pointer">
+        Admin
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const ADMIN_CODE = "6886";
+    const STORAGE_KEY = "ai_technocrats_simple_members_v1";
+
+    const INITIAL_MEMBERS = [
+      { id: "1", name: "Raiees Sir", role: "Developer", skill: "Web Dev", phone: "+919876543210", email: "raiees@aitechnocrats.org", whatsapp: "919876543210", bio: "Developer guiding web and software builds." },
+      { id: "2", name: "Fahed Syed", role: "Expert", skill: "AI", phone: "+919876543211", email: "fahed@aitechnocrats.org", whatsapp: "919876543211", bio: "AI expert working on smart models and automation." },
+      { id: "3", name: "Hashim", role: "Admin & Creator", skill: "AI", phone: "+919876543212", email: "hashim@aitechnocrats.org", whatsapp: "919876543212", bio: "Creator & Admin managing AI Technocrats." },
+      { id: "4", name: "Tafazul", role: "Expert", skill: "Networking", phone: "+919876543213", email: "tafazul@aitechnocrats.org", whatsapp: "919876543213", bio: "Networking expert handling connectivity and setup." },
+      { id: "5", name: "Owais", role: "Python Member", skill: "Python", phone: "+919876543214", email: "owais@aitechnocrats.org", whatsapp: "919876543214", bio: "Python developer building scripts and tools." },
+      { id: "6", name: "Junaid", role: "Network Member", skill: "Networking", phone: "+919876543215", email: "junaid@aitechnocrats.org", whatsapp: "919876543215", bio: "Tech member focused on networks and support." }
+    ];
+
+    let members = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...INITIAL_MEMBERS];
+    let isAdmin = false;
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+      document.getElementById("memberCount").textContent = members.length;
+    }
+
+    function esc(v = "") {
+      return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderMembers() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const skill = document.getElementById("skillBox").value;
+      const grid = document.getElementById("membersGrid");
+
+      const list = members.filter(m =>
+        (skill === "ALL" || m.skill === skill) &&
+        (!q || m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q) || m.skill.toLowerCase().includes(q))
+      );
+
+      document.getElementById("memberCount").textContent = members.length;
+
+      grid.innerHTML = list.map(m => {
+        const phone = (m.phone || "").replace(/[^\d+]/g, "");
+        const wa = (m.whatsapp || phone).replace(/\D/g, "");
+        return `
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h4 class="font-bold text-lg text-white">${esc(m.name)}</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${esc(m.skill)}</span>
+              </div>
+              <p class="text-xs text-cyan-400 font-medium mb-2">${esc(m.role)}</p>
+              <p class="text-sm text-slate-300">${esc(m.bio)}</p>
+            </div>
+            <div class="space-y-2">
+              <div class="grid grid-cols-3 gap-2 text-xs font-semibold text-center">
+                <a href="tel:${esc(phone)}" class="py-2 rounded-lg bg-slate-800 hover:bg-cyan-600">Call</a>
+                <a href="mailto:${esc(m.email)}" class="py-2 rounded-lg bg-slate-800 hover:bg-blue-600">Email</a>
+                <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer" class="py-2 rounded-lg bg-emerald-700/40 hover:bg-emerald-600 text-emerald-200">WhatsApp</a>
+              </div>
+              ${isAdmin ? `
+                <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                  <button onclick="startEdit('${esc(m.id)}')" class="py-1.5 rounded-lg bg-amber-600/30 hover:bg-amber-600 text-amber-200 cursor-pointer">Edit</button>
+                  <button onclick="removeMember('${esc(m.id)}')" class="py-1.5 rounded-lg bg-rose-600/30 hover:bg-rose-600 text-rose-200 cursor-pointer">Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="text-slate-400 text-sm col-span-full">No member found.</p>`;
+    }
+
+    function openAdminPrompt() {
+      if (isAdmin) {
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const entered = prompt("Enter Admin Code:");
+      if (entered === ADMIN_CODE) {
+        isAdmin = true;
+        document.getElementById("adminPanel").classList.remove("hidden");
+        renderMembers();
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      } else if (entered !== null) {
+        alert("Wrong admin code.");
+      }
+    }
+
+    function lockAdmin() {
+      isAdmin = false;
+      clearForm();
+      document.getElementById("adminPanel").classList.add("hidden");
+      renderMembers();
+    }
+
+    function startEdit(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("editId").value = m.id;
+      document.getElementById("mName").value = m.name;
+      document.getElementById("mRole").value = m.role;
+      document.getElementById("mSkill").value = m.skill;
+      document.getElementById("mPhone").value = m.phone;
+      document.getElementById("mEmail").value = m.email;
+      document.getElementById("mWhatsapp").value = m.whatsapp || "";
+      document.getElementById("mBio").value = m.bio;
+      document.getElementById("saveMemberBtn").textContent = "Update Member";
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearForm() {
+      document.getElementById("memberForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("saveMemberBtn").textContent = "Add Member";
+    }
+
+    function saveMember(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const editId = document.getElementById("editId").value;
+      const item = {
+        id: editId || String(Date.now()),
+        name: document.getElementById("mName").value.trim(),
+        role: document.getElementById("mRole").value.trim(),
+        skill: document.getElementById("mSkill").value,
+        phone: document.getElementById("mPhone").value.trim(),
+        email: document.getElementById("mEmail").value.trim(),
+        whatsapp: document.getElementById("mWhatsapp").value.trim(),
+        bio: document.getElementById("mBio").value.trim()
+      };
+      if (editId) {
+        members = members.map(x => x.id === editId ? item : x);
+      } else {
+        members.push(item);
+      }
+      saveToStorage();
+      clearForm();
+      renderMembers();
+    }
+
+    function removeMember(id) {
+      if (!isAdmin) return;
+      members = members.filter(x => x.id !== id);
+      saveToStorage();
+      renderMembers();
+    }
+
+    function sendFeedback(e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("fbName").value.trim());
+      const email = encodeURIComponent(document.getElementById("fbEmail").value.trim());
+      const msg = encodeURIComponent(document.getElementById("fbMsg").value.trim());
+      window.location.href = `mailto:astrontt8@gmail.com?subject=Feedback%20from%20${name}&body=From:%20${name}%20(${email})%0A%0A${msg}`;
+      e.target.reset();
+    }
+
+    renderMembers();
+  </script>
+</body>
+</html>
