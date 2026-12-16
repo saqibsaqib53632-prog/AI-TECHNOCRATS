@@ -1,199 +1,356 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<title>AI-TECHNOCRATS</title>
-<meta name="claude:search" content="AI-TECHNOCRATS is a team website with a full-screen welcome intro, member bios, AI charts, a bill predictor and an area-based house price model using machine learning (linear regression), a K-means clustering demo, feedback and collaboration email forms, a calculator, an Instagram follow card, and a passcode admin panel to edit members. Similar to a tech club or portfolio site.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Orbitron:wght@500;800&family=Playfair+Display:ital,wght@1,500&family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600&family=Cinzel+Decorative:wght@700&family=Audiowide&family=Pacifico&family=Righteous&family=Lobster&display=swap">
-<style>
-:root{--bg:#070b1a;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.14);--tx:#eaf0ff;--mut:#9aa8d0;--a:#7c5cff;--b:#22d3ee;--c:#f472b6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f4ff;--card:rgba(255,255,255,.8);--bd:rgba(40,50,120,.18);--tx:#141a3a;--mut:#51608f}}
-:root[data-theme="light"]{--bg:#f1f4ff;--card:rgba(255,255,255,.8);--bd:rgba(40,50,120,.18);--tx:#141a3a;--mut:#51608f}
-:root[data-theme="dark"]{--bg:#070b1a;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.14);--tx:#eaf0ff;--mut:#9aa8d0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;align-items:center;padding:10px 16px;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--bd);overflow-x:auto;white-space:nowrap}
-nav b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto;font-size:18px}
-nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:20px}
-nav a:hover{background:var(--bd);color:var(--tx)}
-button,.btn{cursor:pointer;border:0;border-radius:24px;padding:10px 18px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));font-size:14px;text-decoration:none;display:inline-block}
-button.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
-.hero{min-height:92vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:fl 12s ease-in-out infinite}
-.fw{position:absolute;font-size:14px;color:var(--mut);opacity:.7;animation:fl 9s ease-in-out infinite;pointer-events:none;border:1px solid var(--bd);padding:4px 12px;border-radius:20px;background:var(--card)}
-@keyframes fl{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-30px)}66%{transform:translate(-25px,20px)}}
-.hero h2{font-weight:300;letter-spacing:6px;margin:0;color:var(--mut);font-size:clamp(14px,3vw,22px);text-transform:uppercase;position:relative}
-.hero h1{margin:8px 0 16px;font-size:clamp(38px,10vw,96px);line-height:1;position:relative;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;animation:fl 8s ease-in-out infinite}
-.hero p{max-width:560px;color:var(--mut);position:relative}
-section{max-width:1050px;margin:auto;padding:60px 18px}
-h3.t{font-size:clamp(24px,5vw,36px);margin:0 0 6px}
-.sub{color:var(--mut);margin:0 0 24px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;backdrop-filter:blur(8px);transition:transform .3s}
-.card:hover{transform:translateY(-6px)}
-.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--a),var(--c));margin-bottom:10px;animation:fl 10s ease-in-out infinite}
-.role{color:var(--b);font-size:14px}
-input,select,textarea{width:100%;padding:10px 12px;margin:6px 0 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
-label{font-size:13px;color:var(--mut)}
-.res{font-size:28px;font-weight:700;color:var(--b)}
-canvas{max-width:100%}
-pre{overflow-x:auto;background:var(--card);border:1px solid var(--bd);padding:12px;border-radius:12px;font-size:12px;color:var(--mut)}
-footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(--bd)}
-.adm{display:none;margin-top:16px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
-.orb,.fw,.hero h1,.av{animation:none!important}.card:hover{transform:none}
-.hero{background:radial-gradient(circle at 20% 20%,rgba(124,92,255,.25),transparent 45%),radial-gradient(circle at 80% 80%,rgba(34,211,238,.2),transparent 45%)}
-#splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity .9s,visibility .9s;background-image:radial-gradient(circle at 50% 50%,rgba(124,92,255,.3),transparent 60%)}
-#splash.gone{opacity:0;visibility:hidden}
-#splash small{letter-spacing:10px;text-transform:uppercase;color:var(--mut);font-size:clamp(14px,3.5vw,26px);opacity:0;animation:fi 1s .2s forwards}
-#splash h1{margin:14px 0;font-size:clamp(40px,12vw,130px);line-height:1;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:fi 1.2s .7s forwards}
-#splash p{color:var(--mut);opacity:0;animation:fi 1s 1.8s forwards}
-@keyframes fi{to{opacity:1}}
-.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;font-size:clamp(34px,10vw,110px);line-height:2.1;padding:0 20px;background:linear-gradient(90deg,var(--tx),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:fi 1.8s .3s forwards}
-nav b,.hero h1{font-family:Orbitron,"Segoe UI",sans-serif}
-.hero h1{font-size:clamp(20px,4.6vw,46px);letter-spacing:3px;font-weight:800;line-height:1.15}
-.hero{min-height:auto!important;padding:34px 20px!important}.hero h2{font-size:clamp(11px,2vw,15px)}.hero p{font-size:14px}
-.abt{font-family:"Dancing Script",cursive;font-size:clamp(34px,7vw,54px);margin:0 0 18px;background:linear-gradient(90deg,var(--c),#facc15);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bio{position:relative;padding:36px 28px 30px;border-radius:26px;border:1px solid var(--bd);background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(34,211,238,.1),rgba(244,114,182,.15));font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(17px,2.6vw,23px);line-height:1.9;margin-bottom:22px}
-.bio:before{content:"“";position:absolute;top:-4px;left:16px;font-size:90px;line-height:1;color:var(--c);opacity:.5}
-.bio .s{opacity:0;transition:opacity 1.2s}.bio.show .s{opacity:1}
-.bio b{font-style:normal;font-weight:700;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}.bio b.p{background:linear-gradient(90deg,var(--c),#facc15);-webkit-background-clip:text;background-clip:text}
-.bio i.g{color:var(--b)}
-body,input,select,textarea,button{font-family:"Poppins","Segoe UI",system-ui,sans-serif}
-h3.t,h4{font-family:"Righteous","Poppins",sans-serif;font-weight:400;letter-spacing:.5px}
-pre{font-family:ui-monospace,Menlo,Consolas,monospace}
-.mc{--m1:#7c5cff;--m2:#22d3ee;border-top:4px solid var(--m1);background:linear-gradient(160deg,color-mix(in srgb,var(--m1) 20%,transparent),var(--card) 65%)}
-.mc:hover{border-color:var(--m1)}
-.mc .av{background:linear-gradient(135deg,var(--m1),var(--m2));width:60px;height:60px}
-.mn{margin:4px 0 2px;font-family:var(--mf),cursive;font-size:clamp(22px,3vw,28px);font-weight:400;letter-spacing:.5px;background:linear-gradient(90deg,var(--m1),var(--m2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.35}
-.mc .role{color:var(--m2);font-weight:500}
-.mc .ct a:hover{border-color:var(--m1);background:color-mix(in srgb,var(--m1) 22%,transparent)}
-.ck{padding:14px 0;border-radius:14px;font-size:18px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.ck.op{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0}
-.tag{letter-spacing:5px;color:var(--b);font-size:13px;position:relative;margin:0 0 10px;text-transform:uppercase}
-.ct{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.ct a{flex:1;text-align:center;padding:8px 6px;border-radius:12px;border:1px solid var(--bd);color:var(--tx);text-decoration:none;font-size:13px;background:var(--card);white-space:nowrap}.ct a:hover{border-color:var(--b)}.ct a.off{opacity:.45}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ai-Technocrats | Intelligent Future, Engineered Today</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            aiDark: '#050816',
+            aiCyan: '#22d3ee',
+            aiViolet: '#8b5cf6',
+            aiBlue: '#3b82f6',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base styling */
+    body {
+      background-color: #050816;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated Neural Canvas Background */
+    #neural-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.14), transparent 40%),
+                  radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
+                  radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.14), transparent 45%),
+                  #050816;
+    }
+
+    /* Glassmorphism utility */
+    .glass {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-hover {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 40px rgba(34, 211, 238, 0.14);
+    }
+
+    /* Neon Gradient Text */
+    .gradient-text {
+      background: linear-gradient(90deg, #22d3ee, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glow button */
+    .btn-neon {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(139, 92, 246, 0.55);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050816;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #22d3ee, #8b5cf6);
+      border-radius: 9999px;
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.28s ease forwards;
+    }
+  </style>
 </head>
-<body>
-<div id="splash"><div class="ur" lang="ur" dir="rtl">السلام علیکم و رحمۃ اللہ و برکاتہ</div><p>tap to enter</p></div>
-<nav><b>✦ AI-TECHNOCRATS</b><a href="#about">About</a><a href="#team">Team</a><a href="#charts">Charts</a><a href="#projects">Projects</a><a href="#bill">Bill</a><a href="#house">House</a><a href="#kmeans">K-Means</a><a href="#calc">Calc</a><a href="#feedback">Feedback</a><a href="#follow">Follow</a><a href="#collab">Collab</a><a href="#admin">Admin</a><button class="alt" id="th" style="padding:6px 12px">◐</button></nav>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Animated Neural Network Canvas -->
+  <canvas id="neural-bg"></canvas>
 
-<div class="hero" id="home">
-<h2>Welcome to</h2>
-<h1>AI-TECHNOCRATS</h1>
-<div class="tag">✦ Where Code Meets Cognition ✦</div><p>A team of builders, coders and dreamers exploring Python, machine learning and the future of intelligence.</p>
-<div style="margin-top:20px;position:relative" class="row" ><a class="btn" href="#team">Meet the team</a><a class="btn" href="#collab" style="background:var(--card);border:1px solid var(--bd);color:var(--tx)">Collaborate</a></div>
-</div>
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
 
-<section id="about">
-<h3 class="abt">About Us</h3>
-<div class="bio"><span class="s" style="transition-delay:.2s">We are <b>AI-TECHNOCRATS</b>, a team of curious minds who turn code into intelligence. </span><span class="s" style="transition-delay:1.2s">Artificial Intelligence is the art of teaching machines to <i class="g">learn</i>, <i class="g">reason</i> and <i class="g">create</i>, and it is already reshaping <b class="p">medicine, finance, education</b> and everyday life. </span><span class="s" style="transition-delay:2.4s">From Python scripts to regression models and clustering, we explore data, build ideas and share what we learn. </span><span class="s" style="transition-delay:3.6s">We believe technology works best when it is shared, so every project here is a step toward a <b>smarter, kinder and more connected</b> future. </span><span class="s" style="transition-delay:4.8s">Join us, explore our models, and let’s build tomorrow together.</span></div>
-<p class="sub">What we explore</p>
-<div class="grid">
-<div class="card"><h4>🧠 Machine Learning</h4>Models learn patterns from data, such as regression, clustering and neural networks.</div>
-<div class="card"><h4>👁 Computer Vision</h4>Machines that see: faces, objects, medical scans, self-driving.</div>
-<div class="card"><h4>💬 Language AI</h4>Chatbots, translation and assistants that understand text and speech.</div>
-<div class="card"><h4>🤖 Automation</h4>Smart systems that save time and cost across industries.</div>
-</div>
-</section>
+  <!-- Back to Top Button -->
+  <button id="back-to-top" aria-label="Back to top"
+    class="fixed bottom-5 left-5 z-40 hidden p-3 rounded-full glass border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/20 transition shadow-lg">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
 
-<section id="team">
-<h3 class="t">Our Team</h3><p class="sub">The minds behind AI-TECHNOCRATS</p>
-<div class="grid" id="members"></div>
-</section>
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-700/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Custom SVG AI Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/15 group-hover:scale-105 transition">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="aiLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#a78bfa" />
+              </linearGradient>
+            </defs>
+            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#aiLogoGrad)" stroke-width="3" fill="rgba(15,23,42,0.75)" />
+            <circle cx="32" cy="20" r="3.2" fill="#22d3ee" />
+            <circle cx="20" cy="40" r="3.2" fill="#60a5fa" />
+            <circle cx="44" cy="40" r="3.2" fill="#a78bfa" />
+            <circle cx="32" cy="33" r="4" fill="url(#aiLogoGrad)" />
+            <path d="M32 20L32 33M20 40L32 33M44 40L32 33M20 40L44 40" stroke="url(#aiLogoGrad)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight gradient-text">Ai-Technocrats</span>
+          <p class="text-[10px] text-slate-400 leading-none tracking-widest uppercase">AI • Python • Networking</p>
+        </div>
+      </a>
 
-<section id="charts">
-<h3 class="t">AI in Numbers</h3><p class="sub">Illustrative data for visual demonstration.</p>
-<div class="grid">
-<div class="card"><h4>AI Use by Domain (pie)</h4><canvas id="c1"></canvas></div>
-<div class="card"><h4>Global AI Market, $B (bar)</h4><canvas id="c2"></canvas></div>
-<div class="card"><h4>Team Skills (bar)</h4><canvas id="c3"></canvas></div>
-</div>
-</section>
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#home" class="hover:text-cyan-300 transition">Home</a>
+        <a href="#about" class="hover:text-cyan-300 transition">About Us</a>
+        <a href="#team" class="hover:text-cyan-300 transition">Team</a>
+        <a href="#analytics" class="hover:text-cyan-300 transition">AI Lab & Analytics</a>
+        <a href="#projects" class="hover:text-cyan-300 transition">Projects</a>
+        <a href="#collab" class="hover:text-cyan-300 transition">Collab</a>
+        <a href="#admin" class="px-3 py-1.5 rounded-lg bg-violet-500/15 border border-violet-400/35 text-violet-200 hover:bg-violet-500/25 transition">Admin Panel</a>
+      </nav>
 
-<section id="projects" style="padding-bottom:0;text-align:center"><h3 class="abt" style="font-size:clamp(40px,9vw,72px);margin:0">Our Projects</h3><p class="sub" style="margin:6px 0 0">Live machine learning models and tools built by our team</p></section>
-<section id="bill">
-<h3 class="t">⚡ Electricity Bill Predictor</h3><p class="sub">Linear regression trained on sample (units → bill) data.</p>
-<div class="grid"><div class="card">
-<label>Units consumed (kWh)</label><input id="bu" type="number" value="250" min="0">
-<button onclick="predBill()">Predict bill</button>
-<p class="res" id="bo">–</p><p class="sub" id="beq"></p></div>
-<div class="card"><canvas id="bc"></canvas></div></div>
-<pre>from sklearn.linear_model import LinearRegression
-import numpy as np
-X = np.array([[50],[100],[150],[200],[250],[300],[400],[500]])
-y = np.array([310,590,920,1190,1480,1810,2390,3020])
-m = LinearRegression().fit(X, y)
-print(m.predict([[250]]))</pre>
-</section>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-slate-800/70 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
 
-<section id="house">
-<h3 class="t">🏠 House Price Model</h3><p class="sub">A machine learning model (linear regression trained with gradient descent) that predicts price from the area you enter.</p>
-<div class="grid"><div class="card">
-<label>Area</label><input id="ha" type="number" value="1500" min="0">
-<label>Unit</label><select id="hu"><option value="1">Square feet</option><option value="10.764">Square metres</option><option value="272.25">Marla</option><option value="5445">Kanal</option></select>
-<button onclick="predHouse()">Predict price</button>
-<p class="res" id="ho">–</p><p class="sub" id="hq"></p></div>
-<div class="card"><canvas id="hc"></canvas></div></div>
-</section>
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden glass border-t border-slate-700/40 px-4 py-3 space-y-2 text-sm">
+      <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Home</a>
+      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">About Us</a>
+      <a href="#team" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Team</a>
+      <a href="#analytics" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">AI Lab & Analytics</a>
+      <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Projects</a>
+      <a href="#collab" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Collab</a>
+      <a href="#admin" class="block py-2 px-3 rounded-lg bg-violet-500/20 text-violet-200 border border-violet-400/30 mobile-link">Admin Panel</a>
+    </div>
+  </header>
 
-<section id="kmeans">
-<h3 class="t">🔵 K-Means Clustering</h3><p class="sub">Unsupervised learning: group points by similarity. Runs live in your browser.</p>
-<div class="card"><div class="row" style="align-items:end"><div><label>Clusters (K)</label><input id="k" type="number" value="3" min="2" max="6"></div><button onclick="runK()">Run K-Means</button><button class="alt" onclick="genK();runK()">New data</button></div>
-<canvas id="kc" width="800" height="360"></canvas></div>
-<pre>from sklearn.cluster import KMeans
-km = KMeans(n_clusters=3, n_init=10).fit(points)
-labels, centers = km.labels_, km.cluster_centers_</pre>
-</section>
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-cyan-400/30 text-xs sm:text-sm text-cyan-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          Next-Gen Collective of AI Builders & Python Engineers
+        </div>
 
-<section id="calc">
-<h3 class="t">🧮 Smart Calculator</h3><p class="sub">Add, subtract, multiply and divide.</p>
-<div class="card" style="max-width:340px"><div id="calcExp" class="sub" style="text-align:right;margin:0;min-height:20px">&nbsp;</div><div id="calcDisp" class="res" style="text-align:right;font-size:38px;overflow-x:auto;margin:4px 0 14px">0</div><div id="calcKeys" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div></div>
-</section>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6">
+          Welcome to <span class="gradient-text">Ai-Technocrats</span>
+        </h1>
 
-<section id="feedback">
-<h3 class="t">💌 Feedback</h3><p class="sub">Opens your email app, addressed to aitechnocrats3@gmail.com.</p>
-<div class="card" style="max-width:520px"><label>Your name</label><input id="fn"><label>Rating</label><select id="fr"><option>5 ★</option><option>4 ★</option><option>3 ★</option><option>2 ★</option><option>1 ★</option></select><label>Message</label><textarea id="fm" rows="4"></textarea><button onclick="mail('fn','Feedback','fm','fr')">Send feedback</button></div>
-</section>
+        <p class="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
+          We are a passionate collective of developers, Python engineers, networking specialists, and AI creators building intelligent solutions—turning real-world challenges into smart software, machine learning models, and automated systems.
+        </p>
 
-<section id="follow">
-<div class="card" style="max-width:520px;text-align:center;margin:auto">
-<svg viewBox="0 0 120 120" width="110" height="110" role="img" aria-label="AI-TECHNOCRATS logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><polygon points="60,6 109,33 109,87 60,114 11,87 11,33" fill="none" stroke="url(#lg)" stroke-width="5"/><polygon points="60,22 95,42 95,78 60,98 25,78 25,42" fill="url(#lg)" opacity=".18"/><text x="60" y="73" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="800" font-size="34" fill="url(#lg)">AI</text><circle cx="60" cy="6" r="4" fill="#22d3ee"/><circle cx="109" cy="87" r="4" fill="#f472b6"/><circle cx="11" cy="87" r="4" fill="#7c5cff"/></svg>
-<h3 class="abt" style="font-size:38px;margin:8px 0 4px">AI-TECHNOCRATS</h3>
-<p class="sub" style="margin-bottom:14px">Follow us on Instagram</p>
-<a class="btn" id="ig" href="https://instagram.com/aitechnocrats" target="_blank" rel="noopener" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)">📸 @aitechnocrats</a>
-</div>
-</section>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white btn-neon text-center">
+            Explore Projects
+          </a>
+          <a href="#collab" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold glass border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/15 transition text-center">
+            Collaborate With Us
+          </a>
+        </div>
 
-<section id="collab">
-<h3 class="t">🤝 Collaborate With Us</h3><p class="sub">Have a project idea? Email us at aitechnocrats3@gmail.com.</p>
-<div class="card" style="max-width:520px"><label>Name / Organisation</label><input id="cn"><label>Idea or proposal</label><textarea id="cm" rows="4"></textarea><button onclick="mail('cn','Collaboration','cm')">Send proposal</button></div>
-</section>
+        <!-- Quick Stats Counters -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
+          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
+            <div id="stat-members" class="font-display text-3xl sm:text-4xl font-bold gradient-text">6</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Core Members</div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
+            <div class="font-display text-3xl sm:text-4xl font-bold gradient-text">18+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">AI / ML Models</div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
+            <div class="font-display text-3xl sm:text-4xl font-bold gradient-text">25+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Python & Net Tools</div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
+            <div class="font-display text-3xl sm:text-4xl font-bold gradient-text">Open</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Global Collaborations</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="admin">
-<h3 class="t">🔐 Admin</h3><p class="sub">Enter the passcode to add, edit or remove members.</p>
-<div class="card" style="max-width:520px" id="lock"><label>Passcode</label><input id="pc" type="password" inputmode="numeric"><button onclick="unlock()">Unlock</button><p id="pe" class="sub"></p></div>
-<div class="adm card" id="ap"><h4>Add member</h4>
-<div class="row"><input id="an" placeholder="Name"><input id="asy" placeholder="Symbol (emoji)"><input id="ar" placeholder="Role"><input id="aph" placeholder="Phone e.g. 919876543210"><input id="aem" placeholder="Email"></div>
-<button onclick="addM()">Add member</button> <button class="alt" onclick="lockA()">Lock</button> <button class="alt" onclick="resetM()">Reset defaults</button>
-<p class="sub">Use ✏️ and 🗑 on the member cards above while unlocked. Changes save in this browser only.</p>
-<h4>Instagram handle</h4><div class="row"><input id="aig" placeholder="Handle without @"><button onclick="setIg()">Save handle</button></div></div>
-</section>
+    <!-- ================= ABOUT US SECTION ================= -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Who We Are</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">About <span class="gradient-text">Ai-Technocrats</span></h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Driven by curiosity and innovation, Ai-Technocrats bridges academic excellence with hands-on engineering across Artificial Intelligence, Machine Learning, Python Programming, and Computer Networking.
+          </p>
+        </div>
 
-<footer>© 2026 AI-TECHNOCRATS · aitechnocrats3@gmail.com</footer>
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <div class="glass glass-hover rounded-2xl p-6 sm:p-8 border-l-4 border-cyan-400">
+            <h3 class="font-display text-xl font-bold text-white mb-3">Our Mission</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              To empower learners, developers, and innovators by building practical AI tools, clean Python architectures, and resilient networking solutions that solve everyday problems efficiently.
+            </p>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-6 sm:p-8 border-l-4 border-violet-400">
+            <h3 class="font-display text-xl font-bold text-white mb-3">Our Vision</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              To cultivate a collaborative tech ecosystem where creative minds unite to push the boundaries of Machine Learning, intelligent automation, and modern web engineering.
+            </p>
+          </div>
+        </div>
 
-<script>
-const EMAIL="aitechnocrats3@gmail.com";
-const DEF=[["Raiees Sir","Developer","",EMAIL,"💻"],["Fahed Syed","Python Expert","",EMAIL,"🐍"],["𝙃𝙖𝙨𝙝𝙞𝙢","Host & Creator","",EMAIL,"💎"],["Owais","Programming Expert","",EMAIL,"⚙️"],["Tafazul","Python Developer","",EMAIL,"🔥"],["Junaid","Python & Networking","",EMAIL,"🌐"]];
-let M=DEF.map(x=>x.slice()),admin=false;
-try{const s=localStorage.getItem("aitm2");if(s)M=JSON.parse(s)}catch(e){}
-M=M.filter(m=>m[0]!=="Claude").map(m=>m[0]==="Hashim"?[DEF[2][0],m[1],m[2],m[3],"💎"]:m);
-function save(){try{localStorage.setItem("aitm2",JSON.stringify(M))}catch(e){}}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TH=[["#7c5cff","#22d3ee","Cinzel Decorative"],["#22c55e","#a3e635","Audiowide"],["#f472b6","#fb923c","Pacifico"],["#f59e0b","#ef4444","Righteous"],["#06b6d4","#3b82f6","Lobster"],["#a855f7","#ec4899","Orbitron"]];
-function th(i){const t=TH[i%TH.length];return `--m1:${t[0]};--m2:${t[1]};--mf:'${t[2]}'`}
-function contacts(m){const ph=(m[2]||"").replace(/[^0-9+]/g,""),wa=ph.replace(/\D/g,""),off=`class="off" href="#team" onclick="alert('Phone number not added yet. Admin can add it.');return false"`;
-return `<div class="ct">${ph?`<a href="tel:${ph}">📞 Call</a>`:`<a ${off}>📞 Call</a>`}<a href="mailto:${esc(m[3]||EMAIL)}">✉️ Email</a>${wa?`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 WhatsApp</a>`:`<a ${off}>💬 WhatsApp</a>`}</div>`}
-function render(){document.getElementById("members").innerHTML=M.map((m,i)=>`<div class="card mc" style="${th(i)}"><div class="av">${es
+        <!-- Focus Areas -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glass glass-hover rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+            </div>
+            <h4 class="font-display font-bold text-white mb-1.5">Artificial Intelligence</h4>
+            <p class="text-xs sm:text-sm text-slate-400">Predictive analytics, smart assistants, and intelligent data-driven systems.</p>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
+            </div>
+            <h4 class="font-display font-bold text-white mb-1.5">Machine Learning</h4>
+            <p class="text-xs sm:text-sm text-slate-400">Linear regression, classification pipelines, and real-time model visualization.</p>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+            </div>
+            <h4 class="font-display font-bold text-white mb-1.5">Python Programming</h4>
+            <p class="text-xs sm:text-sm text-slate-400">Automation suites, backend APIs, scripting, and rapid prototyping in Python.</p>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+            </div>
+            <h4 class="font-display font-bold text-white mb-1.5">Networking & Automation</h4>
+            <p class="text-xs sm:text-sm text-slate-400">Socket programming, packet analysis, network security, and smart routing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEAM SECTION ================= -->
+    <section id="team" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Meet The Minds</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Our <span class="gradient-text">Core Team</span></h2>
+            <p class="text-slate-400 text-sm mt-2">Connect directly with any member via Email, Call, or WhatsApp.</p>
+          </div>
+          <!-- Search / Filter Bar -->
+          <div class="w-full md:w-80">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input id="team-search" type="text" placeholder="Search member or expertise..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl glass text-sm text-white placeholder-slate-400 border border-slate-600/50 focus:outline-none focus:border-cyan-400 transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Grid (Rendered dynamically via JS) -->
+        <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE CHARTS & ANALYTICS ================= -->
+    <section id="analytics" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Data Insights</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-3">AI Lab & <span class="gradient-text">Analytics</span></h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Interactive visualizations tracking our team's expertise distribution, core technology stack, and model accuracy growth.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- Bar Chart -->
+          <div class="glass rounded-2xl p-5 sm:p-6">
+            <h3 class="font-display font-semibold text-white mb-1">Team Expertise & Contributions</h3>
+            <p class="text-xs text-slate-400 mb-4">Project impact score across members</p>
+            <div class="relative h-64">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Doughnut / Pie Chart -->
+          <div class="glass rounded-2xl p-5 sm:p-6">
+            <h3 class="font-display font-semibold text-white mb-1">Tech Stack Breakdown</h3>
+            <p class="text-xs text-slate-400 mb-4">Focus across Python, AI/ML, Networking & Web</p>
+            <div class="relative h-64">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+
+          <!--
